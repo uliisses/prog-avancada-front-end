@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "jwt.segredo",
+      "type": "java.lang.String",
+      "description": "Chave secreta para assinatura do JWT"
+    },
+    {
+      "name": "cookie.seguro",
+      "type": "java.lang.Boolean",
+      "description": "Define se os cookies de autenticação são enviados apenas via HTTPS (secure=true)."
+    }
+  ]
+}
