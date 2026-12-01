@@ -22,7 +22,7 @@ export class PacienteList implements OnInit {
 
   consultar(termoBusca?: string): void {
     this.servico.consultar(termoBusca).subscribe({
-      next: resposta => this.registros.set(resposta)
+      next: resposta => this.registros.set(resposta.content)
     });
   }
 

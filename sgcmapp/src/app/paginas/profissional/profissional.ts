@@ -1,12 +1,11 @@
-import { Especialidade } from '../especialidade/especialidade';
-import { Unidade } from '../unidade/unidade';
-
 export type Profissional = {
   id: number;
   nome: string;
   registroConselho: string;
   telefone: string;
   email: string;
-  especialidade: Especialidade;
-  unidade: Unidade;
+  especialidade_id: number;
+  especialidade_nome: string;
+  unidade_id: number;
+  unidade_nome: string;
 }

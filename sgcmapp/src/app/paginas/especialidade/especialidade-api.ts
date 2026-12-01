@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs';
 import { Especialidade } from './especialidade';
+import { RespostaRequisicao } from '../../compartilhado/resposta-requisicao';
 
 @Injectable({
   providedIn: 'root',
@@ -11,15 +12,16 @@ export class EspecialidadeApi {
   private http = inject(HttpClient);
   private apiUrl = `${environment.API_URL}/config/especialidade`;
 
-  consultar(termoBusca?: string): Observable<Especialidade[]> {
+  consultar(termoBusca?: string): Observable<RespostaRequisicao<Especialidade>> {
     let url = `${this.apiUrl}/consultar`;
     let parametros = new HttpParams();
 
     if (termoBusca) {
       parametros = parametros.set('termoBusca', termoBusca);
     }
+    parametros = parametros.set('paginado', 'false');
 
-    return this.http.get<Especialidade[]>(url, { params: parametros });
+    return this.http.get<RespostaRequisicao<Especialidade>>(url, { params: parametros });
   }
 
   consultarPorId(id: number): Observable<Especialidade> {

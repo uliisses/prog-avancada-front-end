@@ -25,15 +25,13 @@ export class ProfissionalForm implements OnInit {
   especialidades = signal<Especialidade[]>([]);
   unidades = signal<Unidade[]>([]);
 
-  compararPorId = (a: any, b: any) => (a && b && a.id == b.id) || (!a && !b);
-
   ngOnInit(): void {
     this.servicoEspecialidade.consultar().subscribe({
-      next: resposta => this.especialidades.set(resposta)
+      next: resposta => this.especialidades.set(resposta.content)
     });
 
     this.servicoUnidade.consultar().subscribe({
-      next: resposta => this.unidades.set(resposta)
+      next: resposta => this.unidades.set(resposta.content)
     });
 
     const id = this.rota.snapshot.queryParamMap.get('id');

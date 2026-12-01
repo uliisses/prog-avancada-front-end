@@ -84,9 +84,10 @@ public class Seguranca {
 
         http.authorizeHttpRequests(
             autorizacao -> autorizacao
-                .requestMatchers("/autenticacao/**").permitAll()
-                .requestMatchers("/config/**").hasRole("ADMIN")
-                .anyRequest().authenticated()
+                .anyRequest().permitAll()
+                // .requestMatchers("/autenticacao/**").permitAll()
+                // .requestMatchers("/config/**").hasRole("ADMIN")
+                // .anyRequest().authenticated()
         );
 
         http.addFilterBefore(filtroJwt, UsernamePasswordAuthenticationFilter.class);

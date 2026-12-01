@@ -29,19 +29,17 @@ export class AgendaForm implements OnInit {
   pacientes = signal<Paciente[]>([]);
   profissionais = signal<Profissional[]>([]);
 
-  compararPorId = (a: any, b: any) => (a && b && a.id == b.id) || (!a && !b)
-
   ngOnInit(): void {
     this.servicoConvenio.consultar().subscribe({
-      next: resposta => this.convenios.set(resposta)
+      next: resposta => this.convenios.set(resposta.content)
     });
 
     this.servicoPaciente.consultar().subscribe({
-      next: resposta => this.pacientes.set(resposta)
+      next: resposta => this.pacientes.set(resposta.content)
     });
 
     this.servicoProfissional.consultar().subscribe({
-      next: resposta => this.profissionais.set(resposta)
+      next: resposta => this.profissionais.set(resposta.content)
     });
 
     const id = this.rota.snapshot.queryParamMap.get('id');

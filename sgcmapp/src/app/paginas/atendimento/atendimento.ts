@@ -1,7 +1,3 @@
-import { Convenio } from '../convenio/convenio';
-import { Paciente } from '../paciente/paciente';
-import { Profissional } from '../profissional/profissional';
-
 export type Status = 'CANCELADO' | 'AGENDADO' | 'CONFIRMADO' | 'CHEGADA' | 'ATENDIMENTO' | 'ENCERRADO';
 
 export type Atendimento = {
@@ -9,7 +5,11 @@ export type Atendimento = {
   data: string;
   hora: string;
   status: Status;
-  convenio: Convenio | null;
-  paciente: Paciente;
-  profissional: Profissional;
+  convenio_id: number | null;
+  convenio_nome: string | null;
+  paciente_id: number;
+  paciente_nome: string;
+  profissional_id: number;
+  profissional_nome: string;
+  unidade_nome: string;
 }

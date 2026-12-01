@@ -24,7 +24,7 @@ export class AtendimentoList implements OnInit {
   consultar(termoBusca?: string): void {
     const status: Status[] = ['CHEGADA', 'ATENDIMENTO'];
     this.servico.consultar(termoBusca, status).subscribe({
-      next: resposta => this.registros.set(resposta)
+      next: resposta => this.registros.set(resposta.content)
     });
   }
 

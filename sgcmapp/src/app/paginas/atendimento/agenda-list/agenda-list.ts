@@ -23,7 +23,7 @@ export class AgendaList implements OnInit {
   consultar(termoBusca?: string): void {
     const status: Status[] = ['AGENDADO', 'CONFIRMADO'];
     this.servico.consultar(termoBusca, status).subscribe({
-      next: resposta => this.registros.set(resposta)
+      next: resposta => this.registros.set(resposta.content)
     });
   }
 

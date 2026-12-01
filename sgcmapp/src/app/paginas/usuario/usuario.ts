@@ -1,4 +1,4 @@
-export type Papel = 'ADMIN' | 'ATENDENTE';
+export type Papel = 'ROLE_ADMIN' | 'ROLE_ATENDENTE';
 
 export type Usuario = {
   id: number;
