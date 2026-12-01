@@ -1,0 +1,12 @@
+<div id="comandos">
+  <a [routerLink]="linkForm()"
+		id="adicionar"
+		class="botao">
+		Adicionar
+	</a>
+	<input type="search" name="buscar" id="busca"
+		placeholder="Digite para buscar"
+		#inputBusca="ngModel"
+		ngModel
+		(ngModelChange)="buscar(inputBusca.value)">
+</div>
