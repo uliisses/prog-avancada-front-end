@@ -91,3 +91,10 @@ O [texto de referência](./docs/README.md) reúne os fundamentos teóricos e exe
 
 > [!CAUTION]
 > Para atividades avaliadas automaticamente, **não modifique ou exclua** os arquivos responsáveis pela avaliação. Dependendo do escopo da atividade, isso pode incluir arquivos localizados nos diretórios `src/test/java` e `.github/workflows`, bem como arquivos com extensão `*.spec.ts`, ou quaisquer outros destinados exclusivamente à automação da avaliação.
+
+1. [INDIVIDUAL] Reescrever as regras CSS no arquivo `sgcmapp/src/assets/css/estilo.scss`, utilizando recursos do SASS/SCSS.
+
+    - Copie o conteúdo do arquivo `estilo.scss` criado na aula.
+    - Adicione novos recursos do SASS/SCSS, como variáveis, aninhamento, mixins, etc.
+    - Link da atividade: <https://classroom.srv750236.hstgr.cloud/aceitar?atividade=avanf-t10-scss>
+    - Entrega: 03/12/2026 - 18:00h
