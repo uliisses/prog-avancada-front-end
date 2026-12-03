@@ -87,28 +87,24 @@ nav {
   border-top: 1px solid #ffffff1a;
   box-shadow: 0 2px 4px #00000026;
   z-index: 9;
-}
-
-nav ul {
-  margin: 0;
-  padding: 0;
-}
-
-nav li {
-  display: inline-block;
-}
-
-nav li a {
-  display: inline-block;
-  padding: 0.85em 1em;
-  color: #ffffffd9;
-  text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-nav li a:hover {
-  background-color: #ffffff1a;
-  color: white;
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: inline-block;
+    a {
+      display: inline-block;
+      padding: 0.85em 1em;
+      color: #ffffffd9;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+      &:hover {
+        background-color: #ffffff1a;
+        color: white;
+      }
+    }
+  }
 }
 
 nav div#dropdown_menu {
