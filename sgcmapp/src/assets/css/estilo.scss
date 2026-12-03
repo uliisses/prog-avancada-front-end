@@ -59,9 +59,17 @@ div#logo span {
   font-weight: bold;
 }
 
-div#usuarioInfo span, footer span {
+%shared-span {
   display: block;
   margin-bottom: 0.5em;
+}
+
+div#usuarioInfo span {
+  @extend %shared-span;
+}
+
+footer span {
+  @extend %shared-span;
 }
 
 div#usuarioInfo {
