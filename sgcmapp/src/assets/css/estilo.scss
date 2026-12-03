@@ -132,6 +132,13 @@ nav ul li#dropdown a:focus + div#dropdown_menu {
 
 /* Botões */
 
+$cor-botao: #2B5987;
+$cor-botao-excluir: #dc2626;
+$cor-botao-confirmacao: #ca8a04;
+$cor-botao-chegada: #ea580c;
+$cor-botao-iniciar: #16a34a;
+$cor-botao-finalizar: #374140;
+
 button, a.botao, input[type="button"], input[type="submit"] {
   color: white;
   border: none;
@@ -164,7 +171,7 @@ a.botao {
 }
 
 button, a.botao, input[type="submit"] {
-  background-color: #2B5987;
+  background-color: $cor-botao;
 }
 
 button:hover, a.botao:hover, input[type="submit"]:hover {
@@ -184,7 +191,7 @@ input[type="button"]:hover {
 }
 
 a.botao.confirmacao {
-  background-color: #ca8a04;
+  background-color: $cor-botao-confirmacao;
 }
 
 a.botao.confirmacao:hover {
@@ -192,7 +199,7 @@ a.botao.confirmacao:hover {
 }
 
 a.botao.chegada {
-  background-color: #ea580c;
+  background-color: $cor-botao-chegada;
 }
 
 a.botao.chegada:hover {
@@ -207,7 +214,7 @@ a.botao.finalizar {
 }
 
 a.botao.iniciar {
-  background-color: #16a34a;
+  background-color: $cor-botao-iniciar;
 }
 
 a.botao.iniciar:hover {
@@ -215,7 +222,7 @@ a.botao.iniciar:hover {
 }
 
 a.botao.finalizar {
-  background-color: #374140;
+  background-color: $cor-botao-finalizar;
 }
 
 a.botao.finalizar:hover {
@@ -224,7 +231,7 @@ a.botao.finalizar:hover {
 
 a.botao.excluir,
 a.botao.cancelar {
-  background-color: #dc2626;
+  background-color: $cor-botao-excluir;
 }
 
 a.botao.excluir:hover,
