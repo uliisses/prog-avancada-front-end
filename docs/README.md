@@ -242,23 +242,89 @@ Essa abordagem fornece apenas os estilos. Para componentes interativos (modais, 
 
 A alternativa é o **[ng-bootstrap](https://ng-bootstrap.github.io)**, que oferece os componentes do Bootstrap como diretivas e componentes Angular nativos. Isso permite usar recursos como modais, tooltips e paginação diretamente nos templates, sem precisar escrever código JavaScript de inicialização. A integração com o Angular também é mais natural, pois os componentes funcionam com bindings, eventos e injeção de dependência da mesma forma que qualquer outro componente Angular.
 
+Antes da instalação, devemos atualizar o Angular do projeto para a versão mais recente da série 21. O `ng add` instala dependências do Angular na versão mais recente disponível, e uma diferença em relação às versões já instaladas no projeto pode causar conflitos na instalação.
+
+```bash
+ng update @angular/core@21 @angular/cli@21
+```
+
+Em seguida, vamos instalar o ng-bootstrap:
+
 ```bash
 ng add @ng-bootstrap/ng-bootstrap
 ```
 
 Esse comando instala as dependências e configura automaticamente o import dos estilos do Bootstrap no projeto.
 
+#### Utilizando o Bootstrap
+
+Os estilos do Bootstrap são aplicados por meio de classes CSS. Em geral, há uma classe base, que define a estrutura do componente, e classes de variação, que definem cores, tamanhos e outros detalhes. No caso dos botões, a classe base é `btn`, e as variações incluem `btn-primary`, `btn-secondary`, `btn-danger`, entre outras.
+
+Como exemplo, vamos substituir a classe `botao` do botão "Adicionar", no componente `BarraComandos`, pelas classes do Bootstrap:
+
+```html
+<a [routerLink]="linkForm()"
+  id="adicionar"
+  class="btn btn-primary">
+  Adicionar
+</a>
+```
+
+Como o `BarraComandos` é compartilhado pelas listagens, a mudança aparece em todas as telas.
+
+> [!TIP]
+> Referência: <https://getbootstrap.com/docs/5.3/components/buttons/>
+
+#### Tooltips com ng-bootstrap
+
+Os tooltips exibem uma descrição da ação quando o mouse passa sobre o elemento. Eles são um bom exemplo da diferença entre usar o Bootstrap puro e o ng-bootstrap.
+
+Com o Bootstrap puro, além dos atributos no HTML, os tooltips precisam ser inicializados com JavaScript:
+
+```html
+<a data-bs-toggle="tooltip" data-bs-title="Confirmar agendamento">Confirmar</a>
+```
+
+```javascript
+document.querySelectorAll('[data-bs-toggle="tooltip"]')
+  .forEach(elemento => new bootstrap.Tooltip(elemento));
+```
+
+Com o ng-bootstrap, não é preciso escrever código de inicialização. Basta importar a diretiva `NgbTooltip` no componente:
+
+```typescript
+import { NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
+
+@Component({
+  selector: 'app-agenda-list',
+  imports: [DatePipe, SlicePipe, NgClass, BarraComandos, RouterLink, NgbTooltip],
+  ...
+})
+```
+
+E adicionar o atributo `ngbTooltip` no elemento, como no botão "Confirmar" da listagem de agendamentos:
+
+```html
+<a (click)="atualizarStatus(item.id)"
+  class="botao confirmacao"
+  [ngClass]="{ inativo: item.status == 'CONFIRMADO' }"
+  ngbTooltip="Confirmar agendamento">Confirmar</a>
+```
+
+> [!TIP]
+> Referência: <https://getbootstrap.com/docs/5.3/components/tooltips/>
+
 #### Bootstrap Icons
 
 [Bootstrap Icons](https://icons.getbootstrap.com) é uma biblioteca de ícones mantida pelo mesmo projeto do Bootstrap. Pode ser utilizada em qualquer projeto, com ou sem o Bootstrap. Os ícones são inseridos no HTML por meio de classes CSS com o prefixo `bi`.
 
-Para utilizá-la no Angular, instala-se o pacote:
+Para utilizá-la no Angular, devemos instalar o pacote:
 
 ```bash
 npm install bootstrap-icons
 ```
 
-E registra-se o SCSS no `angular.json`:
+E registrar o SCSS no `angular.json`:
 
 ```json
 // angular.json → projects → sgcmapp → architect → build → options → styles
@@ -268,34 +334,41 @@ E registra-se o SCSS no `angular.json`:
 ]
 ```
 
-Exemplo de uso no template:
+Vamos adicionar ícones aos botões da listagem de agendamentos (`agenda-list.html`), que também recebem tooltips:
 
 ```html
-<i class="bi bi-pencil-square"></i>
-<i class="bi bi-trash"></i>
-<i class="bi bi-box-arrow-right"></i>
+<a (click)="atualizarStatus(item.id)"
+  class="botao chegada"
+  [ngClass]="{ inativo: item.status == 'AGENDADO' }"
+  ngbTooltip="Informar chegada">
+  <i class="bi bi-check-all"></i> Chegada</a>
+<a (click)="atualizarStatus(item.id)"
+  class="botao confirmacao"
+  [ngClass]="{ inativo: item.status == 'CONFIRMADO' }"
+  ngbTooltip="Confirmar agendamento">
+  <i class="bi bi-check"></i> Confirmar</a>
+<a routerLink="/agenda-form"
+  [queryParams]="{ id: item.id }"
+  class="botao"
+  ngbTooltip="Editar agendamento">
+  <i class="bi bi-pencil"></i> Editar</a>
+<a (click)="cancelar(item.id)" class="botao excluir"
+  ngbTooltip="Cancelar agendamento">
+  <i class="bi bi-x-circle"></i> Cancelar</a>
 ```
 
-Os ícones são carregados como web font quando utilizados via classes CSS. Cada classe `bi-*` mapeia para um caractere na fonte que renderiza o ícone correspondente. Por serem baseados em fonte, herdam as propriedades de texto do elemento pai, como `color` e `font-size`. Isso significa que mudar a cor ou o tamanho do ícone funciona da mesma forma que estilizar texto. O formato SVG também está disponível na documentação para casos que exigem mais controle sobre o ícone.
+Com os ícones, os botões precisam de mais espaço. Por isso, vamos aumentar a largura no `estilo.scss`:
 
 ```scss
-a.botao i {
-  font-size: 1.2em;
-  color: white;
+a.botao.confirmacao,
+a.botao.chegada,
+a.botao.iniciar,
+a.botao.finalizar {
+  width: 7em;
 }
 ```
 
-#### Tooltips com ng-bootstrap
-
-O ng-bootstrap simplifica a implementação de tooltips. Basta adicionar a diretiva `ngbTooltip` no elemento:
-
-```html
-<a ngbTooltip="Editar registro" [routerLink]="'/profissional-form'" [queryParams]="{ id: item.id }">
-  <i class="bi bi-pencil-square"></i>
-</a>
-```
-
-Com Bootstrap puro, tooltips exigem inicialização JavaScript (`new bootstrap.Tooltip(...)` ou `data-bs-toggle`). Com ng-bootstrap, apenas a diretiva no template é suficiente.
+Os ícones são carregados como web font quando utilizados via classes CSS. Cada classe `bi-*` mapeia para um caractere na fonte que renderiza o ícone correspondente. Por serem baseados em fonte, herdam as propriedades de texto do elemento pai, como `color` e `font-size`. Isso significa que mudar a cor ou o tamanho do ícone funciona da mesma forma que estilizar texto. O formato SVG também está disponível na documentação para casos que exigem mais controle sobre o ícone.
 
 #### Modal de Confirmação
 
@@ -646,16 +719,12 @@ export class Ordenacao implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.el.nativeElement.querySelectorAll('th[ordenar]').forEach(
-      (th: HTMLElement) => {
-        th.addEventListener('click', () => {
-          const campo = th.getAttribute('ordenar');
-          if (campo) this.ordenar(campo);
-        });
-      }
+      (th: HTMLElement) => th.addEventListener('click', () => this.ordenar(th))
     );
   }
 
-  private ordenar(campo: string): void {
+  private ordenar(th: HTMLElement): void {
+    const campo = th.getAttribute('ordenar') ?? '';
     if (this.ordenacao.includes(campo)) {
       const indice = this.ordenacao.indexOf(campo);
       this.ordenacao[indice] = `${campo},desc`;
@@ -665,26 +734,10 @@ export class Ordenacao implements AfterViewInit {
     } else {
       this.ordenacao.push(campo);
     }
-    this.atualizarClasses();
+
+    th.classList.toggle('asc', this.ordenacao.includes(campo));
+    th.classList.toggle('desc', this.ordenacao.includes(`${campo},desc`));
     this.ordenacaoAtualizada.emit(this.ordenacao);
-  }
-
-  private atualizarClasses(): void {
-    this.el.nativeElement.querySelectorAll('th[ordenar]').forEach(
-      (th: HTMLElement) => {
-        const campo = th.getAttribute('ordenar');
-        if (!campo) {
-          return;
-        }
-
-        th.classList.remove('asc', 'desc');
-        if (this.ordenacao.includes(campo)) {
-          th.classList.add('asc');
-        } else if (this.ordenacao.includes(`${campo},desc`)) {
-          th.classList.add('desc');
-        }
-      }
-    );
   }
 }
 ```
@@ -841,7 +894,7 @@ Desses três, o envolvimento do público-alvo é sempre o mais importante. Nenhu
 - **Descrição de tabelas**: Adicionar `<caption>` para melhorar a descrição. A classe `visually-hidden` do Bootstrap oculta visualmente mas mantém acessível para leitores de tela.
 - **Navegação por submenu**: Usar `a:focus + div` e `:focus-within` para permitir acesso via teclado a menus dropdown.
 
-Quando as soluções acima não são suficientes, especialmente em componentes de interface mais complexos como modais, menus dinâmicos ou abas, pode ser necessário recorrer a **ARIA** (Accessible Rich Internet Applications). ARIA é um conjunto de atributos HTML que descrevem o papel, estado e propriedades dos elementos para tecnologias assistivas, como leitores de tela. Não altera a aparência ou o comportamento do elemento, mas fornece informações extras que tornam componentes complexos compreensíveis para quem não pode vê-los. Quando se usa HTML semântico seguindo o padrão W3C, ARIA geralmente não é necessário, pois os elementos nativos já comunicam sua função. Porém, em interfaces com componentes customizados que não possuem equivalente semântico nativo, ARIA preenche essa lacuna.
+Quando as soluções acima não são suficientes, especialmente em componentes de interface mais complexos como modais, menus dinâmicos ou abas, pode ser necessário recorrer a **ARIA** (Accessible Rich Internet Applications). ARIA é um conjunto de atributos HTML que descrevem o papel, estado e propriedades dos elementos para tecnologias assistivas, como leitores de tela. Não altera a aparência ou o comportamento do elemento, mas fornece informações extras que tornam componentes complexos compreensíveis para quem não pode vê-los. Quando usamos HTML semântico seguindo o padrão W3C, ARIA geralmente não é necessário, pois os elementos nativos já comunicam sua função. Porém, em interfaces com componentes customizados que não possuem equivalente semântico nativo, ARIA preenche essa lacuna.
 
 ## Validação
 
@@ -876,7 +929,7 @@ Por fim, a validação em reativos é feita por funções na classe do component
 
 #### Estrutura Básica
 
-Para usar formulários reativos, deve-se importar `ReactiveFormsModule` no componente.
+Para usar formulários reativos, devemos importar `ReactiveFormsModule` no componente.
 
 ```typescript
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -944,7 +997,7 @@ No template, o formulário é vinculado com `[formGroup]` e cada campo com `form
 
 #### Edição de Registros
 
-Para preencher o formulário na edição, deve-se utilizar o método `patchValue()`.
+Para preencher o formulário na edição, vamos utilizar o método `patchValue()`.
 
 ```typescript
 ngOnInit(): void {
@@ -1155,7 +1208,7 @@ Esta indicação visual pode ser complementada com mensagens de erro específica
 
 Por padrão, a `div` com a classe `invalid-feedback` é exibida apenas se o elemento anterior estiver com a classe `is-invalid`.
 
-Uma vez que os rótulos e campos do formulário estão organizados em um layout de grid, a exibição da mensagem de erro quebra o alinhamento. Para resolver o problema, deve-se corrigir o posicionamento da mensagem de erro no grid.
+Uma vez que os rótulos e campos do formulário estão organizados em um layout de grid, a exibição da mensagem de erro quebra o alinhamento. Para resolver o problema, precisamos corrigir o posicionamento da mensagem de erro no grid.
 
 ```scss
 form div.grid {
@@ -1238,7 +1291,7 @@ Quando o JWT é armazenado em **cookies HttpOnly**, o navegador envia automatica
 
 #### Proxy em Desenvolvimento
 
-Em desenvolvimento, o front-end (porta 4200) e o back-end (porta 9000) rodam em portas diferentes. Cookies são enviados automaticamente pelo navegador apenas para o mesmo domínio de origem. Para contornar isso, utiliza-se um **proxy reverso** no servidor de desenvolvimento do Angular.
+Em desenvolvimento, o front-end (porta 4200) e o back-end (porta 9000) rodam em portas diferentes. Cookies são enviados automaticamente pelo navegador apenas para o mesmo domínio de origem. Para contornar isso, vamos utilizar um **proxy reverso** no servidor de desenvolvimento do Angular.
 
 O proxy funciona como um intermediário: quando o front-end faz uma requisição para um caminho específico (como `/api` ou `/autenticacao`), o servidor de desenvolvimento intercepta essa requisição e a repassa para o back-end na porta 9000. Do ponto de vista do navegador, a requisição foi feita para `localhost:4200` (mesmo domínio), o que permite o envio automático de cookies.
 
