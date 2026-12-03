@@ -1,3 +1,6 @@
+@use "sass:color";
+
+
 body, app-root {
   height: 100vh;
   margin: 0;
@@ -135,6 +138,13 @@ $cor-botao-chegada: #ea580c;
 $cor-botao-iniciar: #16a34a;
 $cor-botao-finalizar: #374140;
 
+@mixin corBotao($cor) {
+  background-color: $cor;
+  &:hover {
+    background-color: color.adjust($cor, $blackness: 20%);
+  }
+}
+
 button, a.botao, input[type="button"], input[type="submit"] {
   color: white;
   border: none;
@@ -187,19 +197,11 @@ input[type="button"]:hover {
 }
 
 a.botao.confirmacao {
-  background-color: $cor-botao-confirmacao;
-}
-
-a.botao.confirmacao:hover {
-  background-color: #a16207;
+  @include corBotao($cor-botao-confirmacao);
 }
 
 a.botao.chegada {
-  background-color: $cor-botao-chegada;
-}
-
-a.botao.chegada:hover {
-  background-color: #c2410c;
+  @include corBotao($cor-botao-chegada);
 }
 
 a.botao.confirmacao,
@@ -210,29 +212,16 @@ a.botao.finalizar {
 }
 
 a.botao.iniciar {
-  background-color: $cor-botao-iniciar;
-}
-
-a.botao.iniciar:hover {
-  background-color: #15803d;
+  @include corBotao($cor-botao-iniciar);
 }
 
 a.botao.finalizar {
-  background-color: $cor-botao-finalizar;
-}
-
-a.botao.finalizar:hover {
-  background-color: #2A2C2B;
+  @include corBotao($cor-botao-finalizar);
 }
 
 a.botao.excluir,
 a.botao.cancelar {
-  background-color: $cor-botao-excluir;
-}
-
-a.botao.excluir:hover,
-a.botao.cancelar:hover {
-  background-color: #b91c1c;
+  @include corBotao($cor-botao-excluir);
 }
 
 a.botao.desabilitado,
